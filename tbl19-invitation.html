@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101b46">
+<title>You're Invited | TBL 19</title>
+<meta name="claude:search" content="An invitation page for a presentation about anxiety. Visitors press Yes to reveal the event details with confetti, while the No button dodges away. Soft blue RSVP-style design.">
+<style>
+:root{--navy:#101b46;--blue:#526fc2;--pale:#edf2ff;--ice:#dce7ff;--ink:#172451}
+:root{box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff 0 8%,transparent 32%),radial-gradient(circle at 90% 80%,#c7d7ff 0 0,transparent 34%),linear-gradient(145deg,#eaf0ff,#cbd9fa);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(2px);pointer-events:none;z-index:-1}
+body:before{width:340px;height:340px;background:#a8bdf0;opacity:.28;top:-160px;right:-100px}
+body:after{width:260px;height:260px;background:#819bdc;opacity:.2;bottom:-130px;left:-100px}
+.wrap{width:min(680px,100%);margin:auto;padding:24px 18px 36px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 30px}
+.brand{font-size:12px;font-weight:800;letter-spacing:.18em;color:#43558e}
+.sem{background:#d7e2fb;border:1px solid #fff;border-radius:999px;padding:10px 15px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#34477f}
+.panel{position:relative;overflow:hidden;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:30px;padding:clamp(25px,6vw,48px);box-shadow:0 24px 70px rgba(38,61,125,.15);backdrop-filter:blur(14px)}
+.kicker{text-align:center;text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:800;color:#5a6da8}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(48px,12vw,82px);line-height:.95;text-align:center;color:#293d83;margin:18px 0 10px;letter-spacing:-.055em}
+.sub{text-align:center;font-size:clamp(14px,3.7vw,17px);line-height:1.6;color:#53618b;margin:0 auto;max-width:430px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#9bb0e4,transparent);margin:28px 0}
+.question{text-align:center;font-size:clamp(19px,5vw,25px);font-weight:800;color:#172653;margin:0 0 8px}
+.hint{text-align:center;font-size:13px;color:#68769e;margin:0 0 24px}
+.actions{position:relative;display:flex;justify-content:center;align-items:center;gap:14px;min-height:62px}
+button{border:0;border-radius:999px;padding:15px 29px;font-size:15px;font-weight:800;letter-spacing:.04em;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 9px 20px rgba(27,48,107,.15)}
+button:active{transform:scale(.96)}
+#yes{background:linear-gradient(135deg,#263f91,#5878d0);color:#fff;min-width:130px}
+#yes:hover{box-shadow:0 12px 28px rgba(40,65,145,.3);transform:translateY(-2px)}
+#no{background:#fff;color:#42558e;border:1px solid #dce5fb;min-width:100px;position:relative}
+.note{text-align:center;margin-top:20px;font-size:11px;color:#7a86a8;letter-spacing:.04em}
+.art{height:105px;display:flex;justify-content:center;align-items:center;margin:8px auto 14px;position:relative}
+.orb{width:88px;height:88px;border-radius:50%;background:linear-gradient(145deg,#a9c0f5,#526fc2);box-shadow:inset -10px -12px 25px #304d9a55,0 12px 28px #516bb344;position:relative}
+.orb:before,.orb:after{content:"";position:absolute;background:#111a3e;border-radius:60% 40% 60% 40%;width:42px;height:20px;right:-22px;top:20px;transform:rotate(-25deg);box-shadow:-8px 26px 0 -3px #111a3e}
+.orb:after{width:22px;height:10px;right:19px;top:-8px;transform:rotate(35deg);box-shadow:18px -2px 0 -1px #111a3e}
+.result{display:none;text-align:center;animation:pop .65s cubic-bezier(.2,.8,.2,1) both}
+.result.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.check{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;background:#dce8ff;color:#2f4d9f;font-size:30px;font-weight:900}
+.result h2{font-family:Georgia,serif;font-size:clamp(40px,10vw,60px);font-weight:500;color:#293d83;margin:0 0 8px}
+.details{margin:25px auto 0;display:grid;gap:10px;max-width:430px;text-align:left}
+.detail{display:flex;gap:13px;align-items:center;padding:14px 16px;background:#f6f8ff;border:1px solid #e5ebfb;border-radius:17px}
+.ico{width:38px;height:38px;display:grid;place-items:center;flex:none;background:#e3ebff;border-radius:12px;font-size:18px}
+.detail small{display:block;font-size:9px;font-weight:900;letter-spacing:.17em;color:#7785ad;margin-bottom:3px}
+.detail strong{font-size:14px;color:#1d2c5e}
+.footer{text-align:center;margin-top:25px;color:#68769e;font-size:12px;line-height:1.8}
+.footer b{color:#293d83}
+.reset{background:transparent;color:#5a6da8;box-shadow:none;border:1px solid #d5def4;font-size:12px;padding:10px 18px;margin-top:16px}
+.confetti{position:fixed;top:-20px;width:8px;height:13px;border-radius:2px;z-index:5;animation:fall 2.6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:420px){.panel{border-radius:24px}.top{margin-bottom:20px}.actions{gap:10px}button{padding:14px 23px}}
+.orb{width:104px;height:96px;border-radius:48% 52% 45% 55%;animation:wob 2.4s ease-in-out infinite}
+.orb:before,.orb:after{width:24px;height:24px;border-radius:50%;top:25px;left:22px;right:auto;transform:none;box-shadow:none;border:0;background:radial-gradient(circle at 60% 60%,#111a3e 0 5px,#fff 6px);animation:blink 3.2s infinite}
+.orb:after{left:58px}
+.mouth{position:absolute;left:37px;top:64px;width:30px;height:12px;border:3px solid #111a3e;border-color:#111a3e transparent transparent;border-radius:50%}
+@keyframes wob{50%{transform:translateY(-8px) rotate(5deg)}}
+@keyframes blink{92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#yes{transition:padding .2s,font-size .2s,transform .2s}
+.result.show{display:flex;position:fixed;inset:0;z-index:10;overflow:auto;padding:24px 16px;background:rgba(16,27,70,.65);animation:none}
+.card{margin:auto;width:min(440px,100%);background:#fff;border-radius:30px;padding:28px 22px;border:4px solid #526fc2;box-shadow:8px 10px 0 #a9c0f5;animation:boing .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes boing{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+.check{font-size:40px;animation:wob 1.2s ease-in-out infinite}
+.confetti{z-index:30;width:auto;height:auto;font-style:normal;font-size:20px}
+@media(prefers-reduced-motion:reduce){.orb,.orb:before,.orb:after,.check,.card{animation:none}.confetti{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="brand">TBL 19 · SEM 3</div><div class="sem">YOU'RE INVITED</div></header>
+  <section class="panel" id="invite">
+    <div id="intro">
+      <div class="kicker">Mansoura University · Faculty of Medicine</div>
+      <div class="art"><div class="orb"><span class="mouth"></span></div></div>
+      <h1>Face the<br>unseen.</h1>
+      <p class="sub">What if the greatest battle is the one nobody sees?<br><b>Anxiety: Fighting the Unseen</b></p>
+      <div class="rule"></div>
+      <p class="question">Will you join us?</p>
+      <p class="hint">We saved you a place. Choose wisely…</p>
+      <div class="actions" id="actions">
+        <button id="yes" type="button">YES, I'M IN ✦</button>
+        <button id="no" type="button">NO</button>
+      </div>
+      <p class="note">P.S. The “NO” button has commitment issues.</p>
+    </div>
+    </section>
+    <div class="result" id="result" role="dialog" aria-modal="true" aria-label="You’re invited"><div class="card">
+      <div class="check">🥳</div>
+      <div class="kicker">TBL 19 is happy to have you</div>
+      <h2>Yay, you’re in!</h2>
+      <p class="sub">Your brain said “what if it’s awkward?” You clicked yes anyway.</p>
+      <p class="sub">Let's talk about the battles we don't always see.<br><b>Anxiety: Fighting the Unseen</b></p>
+      <div class="details">
+        <div class="detail"><div class="ico">▦</div><div><small>DATE</small><strong>Tuesday, 15 December 2026</strong></div></div>
+        <div class="detail"><div class="ico">◷</div><div><small>TIME</small><strong>1:00 PM</strong></div></div>
+        <div class="detail"><div class="ico">⌖</div><div><small>LOCATION</small><strong>To be announced</strong></div></div>
+      </div>
+      <div class="footer"><b>A presentation by TBL 19</b><br>Supervised by Dr. Doaa Nabil</div>
+      <button class="reset" id="again" type="button">Replay invitation ↻</button>
+    </div></div>
+  <div class="footer">A little reminder: you are not alone. 💙</div>
+</main>
+<script>
+const no=document.getElementById('no'), yes=document.getElementById('yes'), actions=document.getElementById('actions');
+function dodge(){
+  const box=actions.getBoundingClientRect(), btn=no.getBoundingClientRect();
+  const maxX=Math.max(0,box.width-btn.width), maxY=34;
+  const x=Math.random()*maxX-maxX/2, y=(Math.random()*2-1)*maxY;
+  no.style.transform=`translate(${x}px, ${y}px) rotate(${Math.random()*30-15}deg)`;
+  const lines=['Nope 🙈','Are you sure?','Too slow!','My anxiety!','Try YES 👉','Pretty please 🥺'];
+  no.textContent=lines[tries%lines.length];
+  tries++;
+  const grow=Math.min(tries,5);
+  yes.style.fontSize=(15+grow)+'px';
+  yes.style.padding=(15+grow*2)+'px '+(29+grow*2)+'px';
+}
+let tries=0;
+no.addEventListener('pointerenter',dodge);
+no.addEventListener('touchstart',e=>{e.preventDefault();dodge()},{passive:false});
+no.addEventListener('click',dodge);
+function celebrate(){
+  document.getElementById('result').classList.add('show');
+  document.getElementById('again').focus({preventScroll:true});
+  for(let i=0;i<48;i++){
+    const c=document.createElement('i');c.className='confetti';
+    c.textContent=['🎉','💙','🧠','✨','🎈'][i%5];
+    c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),3600);
+  }
+}
+yes.addEventListener('click',celebrate);
+document.getElementById('again').addEventListener('click',()=>{
+  document.getElementById('result').classList.remove('show');
+  no.style.transform='none';no.textContent='NO';tries=0;
+  yes.style.fontSize='';yes.style.padding='';
+  yes.focus({preventScroll:true});
+});
+</script>
+</body>
+</html>
